@@ -3,7 +3,7 @@
 "use strict";
 
 // ============ Данные автора (ЗАМЕНИ на свои) ============
-const AUTHOR = { name: "Ad Soyad", no: "00000000", course: "BİLM-432" };
+const AUTHOR = { name: "Dias Shalgez", no: "210706060", course: "BİLM-321" };
 
 // ============ Тексты: турецкий (tr) и русский (ru) ============
 const T = {
