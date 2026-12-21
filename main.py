@@ -17,8 +17,20 @@ from pydantic import BaseModel, Field
 import features  # noqa: F401  (нужен, чтобы joblib смог загрузить Pipeline с add_features)
 
 BASE = Path(__file__).parent
-INFO = json.loads((BASE / "model_info.json").read_text(encoding="utf-8"))
-MODEL = joblib.load(BASE / "models" / "RandomForest.joblib")   # Pipeline: признаки + предобработка + Random Forest
+
+
+def find(name: str) -> Path:
+    """Ищет файл и в корне проекта, и в подпапках models/, static/, static/icons/.
+    Так сервер работает, даже если GitHub «сплющил» структуру папок при загрузке."""
+    for folder in (BASE, BASE / "models", BASE / "static", BASE / "static" / "icons"):
+        p = folder / name
+        if p.is_file():
+            return p
+    raise FileNotFoundError(name)
+
+
+INFO = json.loads(find("model_info.json").read_text(encoding="utf-8"))
+MODEL = joblib.load(find("RandomForest.joblib"))   # Pipeline: признаки + предобработка + Random Forest
 THRESHOLD = INFO["threshold"]            # порог решения (выбран по обучающим данным, максимум F1)
 ATTENTION = INFO["attention_level"]      # ниже: «норма»; между ATTENTION и THRESHOLD: «внимание»
 RANGES = INFO["ranges"]                  # диапазоны признаков в обучающих данных
@@ -81,19 +93,30 @@ def predict(item: MachineInput):
 # ------------------------------------------------------------ Приложение (PWA)
 @app.get("/")
 def index():
-    return FileResponse(BASE / "static" / "index.html")
+    return FileResponse(find("index.html"))
 
 
 @app.get("/sw.js")
 def service_worker():
     # service worker должен отдаваться из корня, чтобы управлять всем приложением
-    return FileResponse(BASE / "static" / "sw.js", media_type="application/javascript",
+    return FileResponse(find("sw.js"), media_type="application/javascript",
                         headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/manifest.webmanifest")
 def manifest():
-    return FileResponse(BASE / "static" / "manifest.webmanifest", media_type="application/manifest+json")
+    return FileResponse(find("manifest.webmanifest"), media_type="application/manifest+json")
 
 
-app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+ALLOWED_STATIC = {".js", ".css", ".png"}   # раздаём только безопасные типы файлов
+
+
+@app.get("/static/{path:path}")
+def static_files(path: str):
+    name = Path(path).name                   # берём только имя файла: защита от выхода из папки
+    if Path(name).suffix.lower() not in ALLOWED_STATIC:
+        raise HTTPException(status_code=404)
+    try:
+        return FileResponse(find(name))
+    except FileNotFoundError:
+        raise HTTPException(status_code=404)
