@@ -1,0 +1,179 @@
+{
+ "threshold": 0.4445647684118303,
+ "attention_level": 0.15,
+ "train_rows": 8000,
+ "test_rows": 2000,
+ "failure_rate_train": 0.033875,
+ "models": {
+  "RandomForest": {
+   "roc_auc": 0.9832998416758008,
+   "pr_auc": 0.8745330024732654,
+   "precision": 0.9152542372881356,
+   "recall": 0.7941176470588235,
+   "f1": 0.8503937007874016,
+   "TN": 1927,
+   "FP": 5,
+   "FN": 14,
+   "TP": 54
+  },
+  "LogisticRegression": {
+   "roc_auc": 0.9309615150407988,
+   "pr_auc": 0.4400465516195844,
+   "precision": 0.46875,
+   "recall": 0.4411764705882353,
+   "f1": 0.4545454545454545,
+   "TN": 1898,
+   "FP": 34,
+   "FN": 38,
+   "TP": 30
+  },
+  "Dummy": {
+   "roc_auc": 0.5,
+   "pr_auc": 0.034,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "TN": 1932,
+   "FP": 0,
+   "FN": 68,
+   "TP": 0
+  }
+ },
+ "ci95": {
+  "pr_auc": [
+   0.7965009265014119,
+   0.9398665330434663
+  ],
+  "recall": [
+   0.6901004386977603,
+   0.8813559322033898
+  ],
+  "precision": [
+   0.8305084745762712,
+   0.9804015837104072
+  ]
+ },
+ "importance": [
+  {
+   "feature": "torque_Nm",
+   "value": 0.6443935925132145
+  },
+  {
+   "feature": "rpm",
+   "value": 0.5195791646527119
+  },
+  {
+   "feature": "air_temp_K",
+   "value": 0.4468779744500427
+  },
+  {
+   "feature": "tool_wear_min",
+   "value": 0.3339840425476033
+  },
+  {
+   "feature": "process_temp_K",
+   "value": 0.2070384188481225
+  },
+  {
+   "feature": "type",
+   "value": 0.0574761772025924
+  }
+ ],
+ "noise": [
+  {
+   "noise": 0.0,
+   "pr_auc": 0.875,
+   "recall": 0.794,
+   "precision": 0.915
+  },
+  {
+   "noise": 0.1,
+   "pr_auc": 0.703,
+   "recall": 0.668,
+   "precision": 0.712
+  },
+  {
+   "noise": 0.25,
+   "pr_auc": 0.439,
+   "recall": 0.541,
+   "precision": 0.429
+  },
+  {
+   "noise": 0.5,
+   "pr_auc": 0.265,
+   "recall": 0.485,
+   "precision": 0.22
+  }
+ ],
+ "limits": {
+  "rpm_mid": {
+   "failures": 10,
+   "found": 2,
+   "recall": 0.2
+  },
+  "wear_high": {
+   "failures": 24,
+   "found": 15,
+   "recall": 0.625
+  }
+ },
+ "ranges": {
+  "air_temp_K": {
+   "min": 295.3,
+   "max": 304.5,
+   "median": 300.1
+  },
+  "process_temp_K": {
+   "min": 305.7,
+   "max": 313.8,
+   "median": 310.1
+  },
+  "rpm": {
+   "min": 1168.0,
+   "max": 2886.0,
+   "median": 1503.0
+  },
+  "torque_Nm": {
+   "min": 3.8,
+   "max": 76.6,
+   "median": 40.1
+  },
+  "tool_wear_min": {
+   "min": 0.0,
+   "max": 253.0,
+   "median": 107.0
+  }
+ },
+ "presets": {
+  "normal": {
+   "type": "L",
+   "air_temp_K": 299.6,
+   "process_temp_K": 310.1,
+   "rpm": 1553,
+   "torque_Nm": 38.0,
+   "tool_wear_min": 83,
+   "model_p": 0.001,
+   "real_failure": 0
+  },
+  "wear": {
+   "type": "L",
+   "air_temp_K": 298.0,
+   "process_temp_K": 308.3,
+   "rpm": 1362,
+   "torque_Nm": 56.8,
+   "tool_wear_min": 216,
+   "model_p": 0.94,
+   "real_failure": 1
+  },
+  "torque": {
+   "type": "L",
+   "air_temp_K": 299.2,
+   "process_temp_K": 308.6,
+   "rpm": 1267,
+   "torque_Nm": 68.2,
+   "tool_wear_min": 76,
+   "model_p": 0.925,
+   "real_failure": 1
+  }
+ }
+}
