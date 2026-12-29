@@ -10,6 +10,7 @@
   4) Финальное сравнение: 5 фолдов x 3 повтора, показываем среднее ± std и train vs validation.
 """
 import os, json, time, warnings
+HERE = os.path.dirname(os.path.abspath(__file__))   # папка, где лежит этот скрипт (пути относительные, работает на любом компьютере)
 import numpy as np
 import pandas as pd
 import joblib
@@ -27,7 +28,7 @@ from sklearn.model_selection import StratifiedKFold, RepeatedStratifiedKFold, Gr
 from features import add_features, NUM_ALL, CAT_COLS
 
 warnings.filterwarnings("ignore")
-OUT_DIR = "/mnt/user-data/outputs"
+OUT_DIR = os.path.join(HERE, "output")   # все результаты пишутся сюда, файлы приложения не затрагиваются
 RES_DIR = os.path.join(OUT_DIR, "results")
 MOD_DIR = os.path.join(OUT_DIR, "models")
 FIG_DIR = os.path.join(OUT_DIR, "figures")

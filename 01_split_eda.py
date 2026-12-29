@@ -9,6 +9,7 @@
 Для валидации внутри обучающей выборки на этапе 2 будем использовать 5-кратную стратифицированную кросс-валидацию.
 """
 import os
+HERE = os.path.dirname(os.path.abspath(__file__))   # папка, где лежит этот скрипт (пути относительные, работает на любом компьютере)
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -17,8 +18,8 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 
 # ------------------------------------------------------------ Настройки (пути и параметры)
-RAW_PATH = "/mnt/user-data/uploads/ai4i2020.csv"   # исходный файл, мы его НЕ меняем
-OUT_DIR = "/mnt/user-data/outputs"
+RAW_PATH = os.path.join(HERE, "ai4i2020.csv")   # исходный файл, мы его НЕ меняем
+OUT_DIR = os.path.join(HERE, "output")   # все результаты пишутся сюда, файлы приложения не затрагиваются
 FIG_DIR = os.path.join(OUT_DIR, "figures")
 DATA_DIR = os.path.join(OUT_DIR, "data")
 os.makedirs(FIG_DIR, exist_ok=True)

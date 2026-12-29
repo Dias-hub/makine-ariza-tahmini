@@ -3,6 +3,7 @@
 Все цифры берутся из результатов этапов 2-3, ничего не придумываем руками.
 """
 import os, json, shutil, math, warnings
+HERE = os.path.dirname(os.path.abspath(__file__))   # папка, где лежит этот скрипт (пути относительные, работает на любом компьютере)
 import numpy as np
 import pandas as pd
 import joblib
@@ -10,7 +11,7 @@ from PIL import Image, ImageDraw
 import features  # нужен для joblib
 
 warnings.filterwarnings("ignore")
-OUT = "/mnt/user-data/outputs"
+OUT = os.path.join(HERE, "output")   # все результаты пишутся сюда, файлы приложения не затрагиваются
 DEP = os.path.join(OUT, "deploy")
 os.makedirs(os.path.join(DEP, "models"), exist_ok=True)
 os.makedirs(os.path.join(DEP, "static", "icons"), exist_ok=True)
@@ -18,7 +19,7 @@ os.makedirs(os.path.join(DEP, "static", "icons"), exist_ok=True)
 # ---------------------------------------------------------------- модель (сжатая копия) + код признаков
 rf = joblib.load(os.path.join(OUT, "models", "RandomForest.joblib"))
 joblib.dump(rf, os.path.join(DEP, "models", "RandomForest.joblib"), compress=3)
-shutil.copy("features.py", os.path.join(DEP, "features.py"))
+shutil.copy(os.path.join(HERE, "features.py"), os.path.join(DEP, "features.py"))
 
 # ---------------------------------------------------------------- данные для приложения
 train = pd.read_csv(os.path.join(OUT, "data", "train.csv"))

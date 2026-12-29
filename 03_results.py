@@ -6,6 +6,7 @@
   * Тест считаем ОДИН раз. После этого ничего не подгоняем.
 """
 import os, json, warnings
+HERE = os.path.dirname(os.path.abspath(__file__))   # папка, где лежит этот скрипт (пути относительные, работает на любом компьютере)
 import numpy as np
 import pandas as pd
 import joblib
@@ -20,7 +21,7 @@ from sklearn.inspection import permutation_importance, PartialDependenceDisplay
 import features  # нужен, чтобы joblib смог загрузить модель (там лежит add_features)
 
 warnings.filterwarnings("ignore")
-OUT = "/mnt/user-data/outputs"
+OUT = os.path.join(HERE, "output")   # все результаты пишутся сюда, файлы приложения не затрагиваются
 RES, FIG, MOD = (os.path.join(OUT, d) for d in ("results", "figures", "models"))
 RS = 42
 
